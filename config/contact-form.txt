@@ -1,0 +1,12 @@
+<label> Your name
+    [text* your-name autocomplete:name] </label>
+
+<label> Your email
+    [email* your-email autocomplete:email] </label>
+
+<label> Your message (optional)
+    [textarea your-message] </label>
+
+[turnstile theme:light appearance:interaction-only]
+
+[submit "Send"]

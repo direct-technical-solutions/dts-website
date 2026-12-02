@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<ruleset name="dts-site"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
+	<description>The site's PHP follows the WordPress Coding Standards.</description>
+
+	<!-- The site's own PHP, its child theme. DTS's plugins are checked in their own repositories
+	     (bin/plugin-check), with their own prefixes; the downloaded plugins in site-packages/ are
+	     others' code, checked against WordPress.org's checksums, and stay outside <file>. -->
+	<file>themes</file>
+
+	<exclude-pattern>/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<!-- s: show the sniff behind each message, so a finding can be looked up; p: progress. -->
+	<arg value="sp"/>
+
+	<!-- WordPress = Core + Docs + Extra, including the security sniffs (escaping, nonces,
+	     sanitizing input, prepared SQL). -->
+	<rule ref="WordPress"/>
+
+	<config name="minimum_wp_version" value="7.1"/>
+
+	<!-- The shared theme code's text domain and prefix are the same in every DTS site, so a change
+	     to the shared files is copied between sites without renaming. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="dts-theme"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Every global function, class, constant and hook carries the prefix, so nothing clashes
+	     with WordPress or a plugin. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="dtstheme"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
